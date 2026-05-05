@@ -1,0 +1,260 @@
+@font-face {
+    font-family: "conthic";
+    /* Give your font a name */
+    src: url("fonts/CookConthic.ttf");
+    /* Modern standard */
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /* Ensures text remains visible during loading */
+}
+
+@font-face {
+    font-family: "soge";
+    src: url("fonts/Soge-Regular.ttf");
+}
+
+@font-face {
+    font-family: "ageo";
+    src: url("fonts/Ageo-Regular.ttf")
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #464646;
+    padding: 40px;
+    background-image: url("images/filmdust.gif");
+    color: white;
+    background-blend-mode: multiply;
+    background-size: cover;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-family: "conthic", "arial";
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.ghost-title {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    --before-x: 0px;
+    --after-x: 0px;
+}
+
+.ghost-title:hover {
+    color: rgb(255, 255, 255)
+}
+
+.ghost-title::before,
+.ghost-title::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.ghost-title::before {
+    color: red;
+    transform: translateX(var(--before-x));
+}
+
+.ghost-title::after {
+    color: blue;
+    transform: translateX(var(--after-x));
+}
+
+.ghost-title.is-glitching::before,
+.ghost-title.is-glitching::after {
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    clear: both;
+}
+
+.nav-buttons {
+    margin-top: 40px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 1px solid black;
+    margin-right: 10px;
+    color: black;
+}
+
+.nav-buttons a:hover {
+    background-color: black;
+    color: white;
+}
+
+.toc {
+    display: flex;
+    flex-direction: column;
+}
+
+.toc a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    padding: 12px 4px 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    font-family: "conthic", "arial";
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.2s, padding-left 0.2s;
+}
+
+.toc a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: rgb(255, 133, 133);
+    transform: scaleY(0);
+    transition: transform 0.22s ease;
+    transform-origin: bottom;
+}
+
+.toc a:hover {
+    color: rgb(255, 133, 133);
+    padding-left: 10px;
+}
+
+.toc a:hover::before {
+    transform: scaleY(1);
+}
+
+.toc a .num {
+    font-size: 12px;
+    color: rgb(133, 166, 255);
+    min-width: 22px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.toc a:hover .num {
+    opacity: 1;
+}
+
+.toc a.active {
+    color: rgb(133, 166, 255);
+    padding-left: 10px;
+}
+
+.toc a.active::before {
+    transform: scaleY(1);
+}
+
+.toc a.active .num {
+    opacity: 1;
+}
+
+a {
+    font-family: "soge", "arial";
+    font-size: 80px;
+}
+
+.container {
+    text-align: right;
+}
+
+
+.next {
+    margin-left: auto;
+    color: rgb(255, 255, 255);
+}
+
+.back {
+    margin-right: auto;
+    color: rgb(255, 255, 255);
+}
+
+.cover-img {
+     display: block;
+    width: 100vw;
+    height: 500px;
+    object-fit: cover;
+    object-position: center;
+    mask-image: radial-gradient(circle, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 100%);
+    margin-left: calc(-40px);
+    margin-right: calc(-40px);
+}
+
+.sub-img {
+    z-index: -100;
+    position: relative;
+
+    width: auto;
+
+    img {
+        display: block;
+        margin: 10px;
+    }
+
+    ;
+
+    div {
+        position: absolute;
+        inset-inline-start: 0px;
+        inset-block-start: 0px;
+        width: 100%;
+        height: 100%;
+        background-size: 100% 100%;
+
+        z-index: -50;
+    }
+}
+
+.sub-img-left {
+    transform: perspective(350px) rotateY(20deg);
+    float: left;
+}
+
+.sub-img-right {
+    transform: perspective(350px) rotateY(-20deg);
+    float: right;
+}
+
+.flicker-glow {
+    width: 450px;
+    transition: box-shadow 0.08s linear;
+}
+
+.subhead {
+    font-family: "conthic", "arial";
+    font-size: 50px;
+    margin-top: 5%;
+    margin-bottom: 0%;
+}
+
+p {
+    font-family: "ageo", "ariel";
+    font-size: 15pt;
+}
+
+.p-right {
+    margin-right: 35%;
+    margin-left: 30%;
+
+}
+
+.p-left {
+    margin-left: 35%;
+    margin-right: 30%
+}
